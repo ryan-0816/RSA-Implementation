@@ -6,7 +6,7 @@ import random
 import math
 
 # Variables
-key_size = 512
+key_size = 64
 input_text = input("Enter text: ")
 
 # Miller-Rabin primality test
