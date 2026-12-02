@@ -4,7 +4,7 @@ import math
 
 def brute_force_rsa(ciphertext, n, e):
 
-    # Step 1: Factor n into p and q
+    # factor n into p and q
     start = math.isqrt(n)
 
     if start % 2 == 0:
@@ -25,15 +25,15 @@ def brute_force_rsa(ciphertext, n, e):
     print(f"p = {p}")
     print(f"q = {q}")
 
-    # Step 2: Calculate Euler's totient
+    # calculate Euler's totient
     phi = (p - 1) * (q - 1)
 
-    # Step 3: Calculate private exponent
+    # calculate private exponent
     d = pow(e, -1, phi)
 
     print(f"d = {d}")
 
-    # Step 4: Decrypt each ciphertext block
+    # decrypt each ciphertext block
     plaintext_blocks = []
 
     for c in ciphertext:
@@ -43,18 +43,18 @@ def brute_force_rsa(ciphertext, n, e):
     return plaintext_blocks
 
 
-# Encrypted message
-ciphertext = [1687296032922236299, 748593081313987939]
+# encrypted message
+ciphertext = [14338624208814468782, 5189816748597631871, 7707480135535117631, 14338624208814468782]
 
-# Public key (n, e)
-n = 11334036363430507547
+# public key
+n = 14913517716306795791
 
-e = 5753216079508576855
+e = 10353079250592114211
 
-# Run attack
+# execute brute force
 plaintext = brute_force_rsa(ciphertext, n, e)
 
-print("\nDecrypted integer blocks:")
+print("\nDecrypted message:")
 
 string = ""
 for letter in plaintext:

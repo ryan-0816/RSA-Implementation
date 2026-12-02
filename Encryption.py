@@ -7,7 +7,6 @@ import math
 
 # Variables
 key_size = 64
-input_text = input("Enter text: ")
 
 # Miller-Rabin primality test
 # http://stackoverflow.com/questions/6325576/how-many-iterations-of-rabin-miller-should-i-use-for-cryptographic-safe-primes
@@ -118,30 +117,31 @@ def rsa_decrypt_text(private_key: tuple, ciphertext: list) -> str:
 
     return decrypted
 
+if __name__ == "__main__":
+    input_text = input("Enter text: ")
+    # Generate two distinct primes
+    prime_bits = key_size // 2
+    while True:
+        p = generate_prime(prime_bits)
+        q = generate_prime(key_size - prime_bits)
 
-# Generate two distinct primes
-prime_bits = key_size // 2
-while True:
-    p = generate_prime(prime_bits)
-    q = generate_prime(key_size - prime_bits)
+        if p != q:
+            break
 
-    if p != q:
-        break
+    # Generate the key pair
+    private_key, public_key = rsa_generate_key(p, q)
 
-# Generate the key pair
-private_key, public_key = rsa_generate_key(p, q)
+    # Encrypt and decrypt the input
+    ciphertext = rsa_encrypt_text(public_key, input_text)
+    decrypted_text = rsa_decrypt_text(private_key, ciphertext)
 
-# Encrypt and decrypt the input
-ciphertext = rsa_encrypt_text(public_key, input_text)
-decrypted_text = rsa_decrypt_text(private_key, ciphertext)
-
-# Display results
-print("Key size:", key_size, "bits")
-print("Prime p:", p)
-print("Prime q:", q)
-print("Private key (p, q, d):", private_key)
-print("Public key (n, e):", public_key)
-print("Original text:", input_text)
-print("Encrypted numbers:", ciphertext)
-print("Decrypted text:", decrypted_text)
-print("Successful:", input_text == decrypted_text)
+    # Display results
+    print("Key size:", key_size, "bits")
+    print("Prime p:", p)
+    print("Prime q:", q)
+    print("Private key (p, q, d):", private_key)
+    print("Public key (n, e):", public_key)
+    print("Original text:", input_text)
+    print("Encrypted numbers:", ciphertext)
+    print("Decrypted text:", decrypted_text)
+    print("Successful:", input_text == decrypted_text)
